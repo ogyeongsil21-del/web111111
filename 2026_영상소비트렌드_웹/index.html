@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 대한민국 영상 소비 트렌드 | 한국콘텐츠진흥원 국가승인통계</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">KOCCA 2026</span>
+        <span class="brand-title">영상 소비 트렌드 브리핑</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#overview">개요</a>
+        <a href="#video">모션그래픽</a>
+        <a href="#ott">OTT TOP 5</a>
+        <a href="#subscription">구독 경제</a>
+        <a href="#shortform">숏폼·AI</a>
+        <a href="#strategy">세대별 전략</a>
+      </nav>
+      <div class="topbar-actions">
+        <a
+          class="btn btn-yellow btn-sm"
+          href="./dashboard.html"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="10" x2="10" y2="10"></line>
+            <line x1="12" y1="10" x2="16" y2="10"></line>
+            <line x1="8" y1="14" x2="10" y2="14"></line>
+            <line x1="12" y1="14" x2="16" y2="14"></line>
+            <line x1="8" y1="18" x2="16" y2="18"></line>
+          </svg>
+          구독료 진단기
+        </a>
+        <a
+          class="btn btn-coral btn-sm"
+          href="./03_2026_영상소비트렌드_브리핑.pdf"
+          download="03_2026_영상소비트렌드_브리핑.pdf"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          브리핑 PDF 다운로드
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="overview">
+      <div class="hero-deco-circle" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge pill-coral">한국콘텐츠진흥원 국가승인통계 제467001호</div>
+          <h1>2026 대한민국<br />영상 소비 트렌드</h1>
+          <p class="hero-subtitle">영상은 짧게, 시청은 자주… 달라지는 소비 풍경</p>
+
+          <div class="hero-meta-card">
+            <p><strong>대상:</strong> 성인 수강생(대학생·직장인·시니어) 인사이트 브리핑</p>
+            <p><strong>조사 개요:</strong> 전국 10세 이상 국민 6,540명 대면 면접 조사 (약 3개월 · 2025년 표본 6,554명)</p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#video" class="btn btn-navy" id="jumpToVideoBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              모션그래픽 영상 재생
+            </a>
+            <a
+              href="./03_2026_영상소비트렌드_브리핑.pdf"
+              download="03_2026_영상소비트렌드_브리핑.pdf"
+              class="btn btn-outline"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              브리핑 PDF 받기 (6p)
+            </a>
+          </div>
+        </div>
+
+        <!-- 스마트폰 일러스트 스타일 인터랙티브 요약 카드 -->
+        <div class="hero-phone-card">
+          <div class="phone-frame">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <button type="button" class="phone-play-screen" id="heroPlayTrigger" aria-label="모션그래픽 영상 섹션으로 이동해 재생">
+              <span class="play-triangle"></span>
+              <span class="play-caption">모션그래픽 브리핑 보기</span>
+            </button>
+            <div class="phone-stat-pills">
+              <div class="phone-pill navy">OTT <strong>91.4%</strong></div>
+              <div class="phone-pill sage">숏폼 <strong>71.9%</strong></div>
+              <div class="phone-pill coral">AI <strong>74.5%</strong></div>
+            </div>
+          </div>
+          <div class="mini-trend-card">
+            <span class="mini-trend-label">상승 추세</span>
+            <div class="mini-arrow" aria-hidden="true">↗</div>
+            <div class="mini-bars" aria-hidden="true">
+              <span class="bar-sage"></span>
+              <span class="bar-coral"></span>
+              <span class="bar-navy"></span>
+            </div>
+          </div>
+          <p class="phone-footer-note">2026 KOCCA NATIONAL STATISTICS</p>
+        </div>
+      </div>
+
+      <!-- 핵심 4대 지표 카드 -->
+      <div class="container kpi-grid">
+        <article class="kpi-card clickable-kpi" data-target="91.4" data-suffix="%" data-jump="#ott" tabindex="0" role="button">
+          <div class="kpi-label">OTT 이용률 (전체)</div>
+          <div class="kpi-value coral"><span class="count-num">91.4</span>%</div>
+          <div class="kpi-badge coral-bg">+2.3%p 상승</div>
+          <p class="kpi-desc">국민 10명 중 9명 이상 시청</p>
+        </article>
+
+        <article class="kpi-card clickable-kpi" data-target="56.8" data-suffix="%" data-jump="#subscription" tabindex="0" role="button">
+          <div class="kpi-label">유료 구독형 OTT</div>
+          <div class="kpi-value sage"><span class="count-num">56.8</span>%</div>
+          <div class="kpi-badge sage-bg">+2.6%p 상승</div>
+          <p class="kpi-desc">월평균 지출 10,452원</p>
+        </article>
+
+        <article class="kpi-card clickable-kpi" data-target="71.9" data-suffix="%" data-jump="#shortform" tabindex="0" role="button">
+          <div class="kpi-label">숏폼 '거의 매일' 시청</div>
+          <div class="kpi-value navy"><span class="count-num">71.9</span>%</div>
+          <div class="kpi-badge navy-bg">+5.9%p 상승</div>
+          <p class="kpi-desc">하루 여러 번 시청 35.9%</p>
+        </article>
+
+        <article class="kpi-card clickable-kpi" data-target="74.5" data-suffix="%" data-jump="#strategy" tabindex="0" role="button">
+          <div class="kpi-label">AI 숏폼 시청 경험</div>
+          <div class="kpi-value coral"><span class="count-num">74.5</span>%</div>
+          <div class="kpi-badge coral-bg">숏폼 이용자 기준</div>
+          <p class="kpi-desc">저연령일수록 인지율 높음</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 모션그래픽 MP4 플레이어 섹션 -->
+    <section class="section section-navy" id="video">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pill-yellow">MOTION GRAPHIC BRIEFING</span>
+          <h2>모션그래픽으로 보는 2026 영상 소비 트렌드</h2>
+          <p>핵심 통계를 1분 내외 모션그래픽 영상으로 확인하고, 배속 조절 및 PDF 자료와 함께 활용하세요.</p>
+        </div>
+
+        <div class="video-layout">
+          <div class="video-player-wrap">
+            <video
+              id="trendVideo"
+              class="trend-video"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              <source src="./04_2026_영상소비트렌드_모션그래픽.mp4" type="video/mp4" />
+              브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+              <a href="./04_2026_영상소비트렌드_모션그래픽.mp4" download>영상 파일 다운로드</a>
+            </video>
+
+            <div class="video-toolbar">
+              <div class="speed-controls" role="group" aria-label="재생 속도 조절">
+                <span class="toolbar-label">재생 속도</span>
+                <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+              <div class="video-extra-actions">
+                <button type="button" class="btn-mini" id="togglePlayBtn">재생 / 일시정지</button>
+                <button type="button" class="btn-mini" id="restartVideoBtn">처음부터</button>
+                <a
+                  href="./04_2026_영상소비트렌드_모션그래픽.mp4"
+                  download="04_2026_영상소비트렌드_모션그래픽.mp4"
+                  class="btn-mini"
+                >
+                  MP4 저장
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="video-sidebar">
+            <h3>브리핑 핵심 요약</h3>
+            <ul class="summary-checklist">
+              <li>
+                <span class="check-num">01</span>
+                <div>
+                  <strong>일상화된 OTT 시청</strong>
+                  <p>전체 이용률 91.4%, 1인당 평균 2.1개 플랫폼 이용</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-num">02</span>
+                <div>
+                  <strong>합리적 구독 소비</strong>
+                  <p>계정 공유(60.2%)·제휴할인(54.9%)·광고 요금제(35.9%) 확산</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-num">03</span>
+                <div>
+                  <strong>초단기·고빈도 숏폼</strong>
+                  <p>매일 시청 71.9%, 하루 여러 번 시청 35.9%</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-num">04</span>
+                <div>
+                  <strong>AI·IP 융합 콘텐츠</strong>
+                  <p>AI 숏폼 인지 74.5%, 원작 IP 연계 소비 44.3%</p>
+                </div>
+              </li>
+            </ul>
+
+            <a
+              href="./03_2026_영상소비트렌드_브리핑.pdf"
+              download="03_2026_영상소비트렌드_브리핑.pdf"
+              class="btn btn-coral btn-full"
+            >
+              브리핑 PDF 전체 다운로드
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTT 플랫폼 이용률 TOP 5 -->
+    <section class="section section-cream" id="ott">
+      <div class="container">
+        <div class="section-header dark">
+          <span class="pill-badge pill-navy">BASE: 전국 10세 이상 전체 6,540명 | 1인당 평균 2.1개 이용</span>
+          <h2>OTT 플랫폼 이용률 TOP 5 (복수응답)</h2>
+          <p>각 플랫폼 카드를 클릭하거나 보기 모드를 전환해 전년 대비 변화와 세부 인사이트를 확인해 보세요.</p>
+        </div>
+
+        <div class="mode-switch-wrap">
+          <div class="segmented-control" role="tablist" aria-label="OTT 차트 보기 모드">
+            <button type="button" class="seg-btn active" data-ott-mode="rate" role="tab" aria-selected="true">2026년 이용률 (%)</button>
+            <button type="button" class="seg-btn" data-ott-mode="diff" role="tab" aria-selected="false">2025년 대비 증감 (%p)</button>
+          </div>
+        </div>
+
+        <div class="ott-top5-grid" id="ottCardsGrid">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <div class="ott-detail-banner" id="ottDetailBanner" aria-live="polite">
+          <!-- 선택된 플랫폼 상세 설명 -->
+        </div>
+
+        <!-- 시청 시간 / 기기 / 장소 탭 -->
+        <div class="habits-panel">
+          <div class="habits-tabs" role="tablist" aria-label="시청 행태 세부 지표">
+            <button type="button" class="habit-tab active" data-habit="time">일평균 시청 시간</button>
+            <button type="button" class="habit-tab" data-habit="device">주 이용 기기</button>
+            <button type="button" class="habit-tab" data-habit="place">주요 시청 장소</button>
+          </div>
+          <div class="habits-content" id="habitsContent">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 유료 구독 지출 비교 및 합리적 소비 행태 -->
+    <section class="section section-yellow" id="subscription">
+      <div class="container">
+        <div class="section-header dark">
+          <span class="pill-badge pill-coral">BASE: OTT 유료 서비스 이용자 3,892명*</span>
+          <h2>유료 구독 지출 비교 및 합리적 소비 행태</h2>
+          <p class="base-footnote">*유튜브 프리미엄 포함, 쿠팡플레이 무료 광고형만 이용 제외</p>
+        </div>
+
+        <div class="sub-grid">
+          <!-- 월 구독 지출 vs 적정 구독료 비교 차트 -->
+          <div class="panel-card">
+            <h3>월 구독 지출 vs 적정 구독료 비교</h3>
+            <div class="bar-compare-chart" id="spendingChart">
+              <div class="compare-col">
+                <div class="compare-val sage">7,442원</div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar sage-fill" style="height: 54%;"></div>
+                </div>
+                <div class="compare-label">1개<br />적정 구독료</div>
+              </div>
+              <div class="compare-col">
+                <div class="compare-val coral">10,452원</div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar coral-fill" style="height: 76%;"></div>
+                </div>
+                <div class="compare-label">월평균<br />실제 지출</div>
+              </div>
+              <div class="compare-col">
+                <div class="compare-val navy">13,719원</div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar navy-fill" style="height: 100%;"></div>
+                </div>
+                <div class="compare-label">최대<br />지불의사</div>
+              </div>
+              <div class="compare-col">
+                <div class="compare-val coral" id="mySpendVal">10,452원</div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar my-spend-fill" id="mySpendBar" style="height: 62%;"></div>
+                </div>
+                <div class="compare-label">내 예상<br />월 지출</div>
+              </div>
+            </div>
+            <div class="insight-strip">
+              <strong>핵심 인사이트:</strong> 월평균 실제 지출(10,452원)이 1개당 적정 구독료(7,442원)보다 <strong>3,010원 높아</strong>, 계정 공유·제휴할인·광고 요금제 확산
+            </div>
+          </div>
+
+          <!-- 구독 비용 절감 3대 전략 + 인터랙티브 시뮬레이터 -->
+          <div class="panel-card">
+            <h3>구독 비용 절감 3대 전략 &amp; 내 지출 진단 <small style="font-weight:500; font-size:0.78rem; color:var(--text-muted);">(카드를 클릭해 절감 적용)</small></h3>
+            <div class="strategy-list" id="strategyToggleList">
+              <button type="button" class="strategy-item strategy-toggle" data-saving="0.35" aria-pressed="false">
+                <div>
+                  <strong>계정 공유 비율</strong>
+                  <p>단독 이용 39.8% 대비 20.4%p 높아</p>
+                </div>
+                <span class="strategy-pct">60.2%</span>
+              </button>
+              <button type="button" class="strategy-item strategy-toggle" data-saving="0.15" aria-pressed="false">
+                <div>
+                  <strong>제휴·할인 이용</strong>
+                  <p>유료 이용자 절반 이상 혜택 활용</p>
+                </div>
+                <span class="strategy-pct">54.9%</span>
+              </button>
+              <button type="button" class="strategy-item strategy-toggle" data-saving="0.25" aria-pressed="false">
+                <div>
+                  <strong>광고 요금제 이용</strong>
+                  <p>이용자 중 87.5% 향후 유지 의향</p>
+                </div>
+                <span class="strategy-pct">35.9%</span>
+              </button>
+            </div>
+
+            <div class="simulator-box">
+              <div class="sim-header">
+                <label for="spendSlider">나의 월 OTT 지출액 시뮬레이터</label>
+                <span class="sim-amount" id="simAmountText">10,452원</span>
+              </div>
+              <input type="range" id="spendSlider" min="0" max="30000" step="500" value="10452" />
+              <div class="sim-feedback" id="simFeedback">
+                <!-- JS 동적 업데이트 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 숏폼 매일 시청 및 플랫폼 TOP 3 -->
+    <section class="section section-navy" id="shortform">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pill-coral">숏폼 전체 이용률 62.1% (+3.5%p) | BASE: 숏폼 이용자 4,062명</span>
+          <h2>숏폼 매일 시청 및 플랫폼 TOP 3</h2>
+          <p>짧고 부담 없는 시청 경험이 일상화되면서 하루 여러 번 숏폼을 소비하는 비중이 빠르게 늘고 있습니다.</p>
+        </div>
+
+        <div class="shortform-grid">
+          <!-- 도넛 차트 카드 -->
+          <div class="donut-card">
+            <span class="pill-badge pill-coral">숏폼 이용 빈도 (+5.9%p)</span>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 200 200" class="donut-svg" aria-label="숏폼 거의 매일 시청 71.9%">
+                <circle class="donut-bg" cx="100" cy="100" r="76" />
+                <circle
+                  class="donut-progress"
+                  id="shortformDonut"
+                  cx="100"
+                  cy="100"
+                  r="76"
+                  stroke-dasharray="477.52"
+                  stroke-dashoffset="134.18"
+                />
+              </svg>
+              <div class="donut-center">
+                <strong class="donut-pct" id="donutPctText">71.9%</strong>
+                <span id="donutLabelText">거의 매일 시청</span>
+              </div>
+            </div>
+            <div class="donut-reasons">
+              <button type="button" class="reason-pill active" data-pct="71.9" data-label="거의 매일 시청"><strong>시청 빈도</strong> '거의 매일' 시청 <span>71.9% (+5.9%p)</span></button>
+              <button type="button" class="reason-pill" data-pct="72.2" data-label="짧아서 부담 없음"><strong>시청 이유 1</strong> '짧아서 부담 없음' <span>72.2%</span></button>
+              <button type="button" class="reason-pill" data-pct="57.3" data-label="시간을 때우기 위해"><strong>시청 이유 2</strong> '시간을 때우기 위해' <span>57.3% (+10.4%p)</span></button>
+              <button type="button" class="reason-pill" data-pct="35.9" data-label="하루 여러 번 시청"><strong>고빈도 시청</strong> 하루 여러 번 시청 <span>35.9%</span></button>
+            </div>
+          </div>
+
+          <!-- TOP 3 랭킹 -->
+          <div class="shortform-rank-list">
+            <article class="rank-card active" data-sf-name="유튜브 쇼츠" data-sf-desc="숏폼 이용자의 93.7%가 이용하는 절대 강자로, 2025년(93.4%)에 이어 압도적 1위를 유지하고 있습니다." tabindex="0" role="button">
+              <div class="rank-badge coral">1위</div>
+              <div class="rank-info">
+                <div class="rank-title-row">
+                  <h3>유튜브 쇼츠</h3>
+                  <span class="rank-pct coral">93.7%</span>
+                </div>
+                <p>2025년 93.4% (+0.3%p)</p>
+                <div class="progress-track"><div class="progress-fill coral-fill" style="width: 93.7%;"></div></div>
+              </div>
+            </article>
+
+            <article class="rank-card" data-sf-name="인스타그램 릴스" data-sf-desc="31.6%의 이용률로 2위를 기록하며, SNS 피드·스토리와 연계된 숏폼 소비의 핵심 축을 담당합니다." tabindex="0" role="button">
+              <div class="rank-badge sage">2위</div>
+              <div class="rank-info">
+                <div class="rank-title-row">
+                  <h3>인스타그램 릴스</h3>
+                  <span class="rank-pct sage">31.6%</span>
+                </div>
+                <p>2025년 30.9% (+0.7%p)</p>
+                <div class="progress-track"><div class="progress-fill sage-fill" style="width: 31.6%;"></div></div>
+              </div>
+            </article>
+
+            <article class="rank-card" data-sf-name="틱톡" data-sf-desc="2025년 21.1%에서 26.8%로 +5.7%p 급증하며 TOP 3 플랫폼 중 가장 가파른 성장세를 보였습니다." tabindex="0" role="button">
+              <div class="rank-badge yellow">3위</div>
+              <div class="rank-info">
+                <div class="rank-title-row">
+                  <h3>틱톡</h3>
+                  <span class="rank-pct navy">26.8%</span>
+                </div>
+                <p>2025년 21.1% <strong>(+5.7%p 급증)</strong></p>
+                <div class="progress-track"><div class="progress-fill navy-fill" style="width: 26.8%;"></div></div>
+              </div>
+            </article>
+
+            <div class="shortform-insight-box" id="shortformInsight" aria-live="polite">
+              <strong>유튜브 쇼츠:</strong> 숏폼 이용자의 93.7%가 이용하는 절대 강자로, 2025년(93.4%)에 이어 압도적 1위를 유지하고 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 숏폼·숏드라마·원작 IP 및 세대별 맞춤 전략 -->
+    <section class="section section-yellow" id="strategy">
+      <div class="container">
+        <div class="section-header dark">
+          <span class="pill-badge pill-navy">2026 KEY INSIGHTS &amp; STRATEGY</span>
+          <h2>AI 숏폼·숏드라마 트렌드 및 세대별 활용 전략</h2>
+          <p>AI 제작 숏폼 인지(74.5%) · 숏드라마(14.6%) · 원작 IP 연계 소비(44.3%) 핵심 정리</p>
+        </div>
+
+        <div class="trend-3cards">
+          <article class="navy-feature-card">
+            <div class="feature-top">
+              <span class="pill-badge pill-coral">AI 제작 숏폼 인지</span>
+              <span class="circle-num">1</span>
+            </div>
+            <div class="feature-stat">74.5%</div>
+            <ul>
+              <li>숏폼 이용자 4명 중 3명 시청 경험</li>
+              <li>저연령층일수록 높은 인지율</li>
+            </ul>
+          </article>
+
+          <article class="navy-feature-card">
+            <div class="feature-top">
+              <span class="pill-badge pill-sage">숏드라마 이용률</span>
+              <span class="circle-num">2</span>
+            </div>
+            <div class="feature-stat">14.6% <small>(+1.1%p)</small></div>
+            <ul>
+              <li>20대(24.6%)·30대(24.0%) 주도 확산</li>
+              <li>숏폼 플랫폼(90.9%) 중심 무료 시청</li>
+            </ul>
+          </article>
+
+          <article class="navy-feature-card">
+            <div class="feature-top">
+              <span class="pill-badge pill-yellow">원작 IP 연계 소비</span>
+              <span class="circle-num">3</span>
+            </div>
+            <div class="feature-stat">44.3%</div>
+            <ul>
+              <li>만화·웹툰(44.3%)·애니(36.4%) 연계 감상</li>
+              <li>애니 이용자 51.3% 숏폼 시청</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 세대별 맞춤 전략 인터랙티브 탭 -->
+        <div class="generation-box">
+          <div class="gen-header">
+            <div>
+              <span class="pill-badge pill-coral">세대별 맞춤 전략 · 20대~60대+</span>
+              <h3>세대를 선택해 맞춤형 영상 소비·활용 전략을 확인하세요</h3>
+            </div>
+            <div class="gen-tabs" role="tablist" aria-label="세대별 전략 선택">
+              <button type="button" class="gen-tab active" data-gen="20s">20대 (대학생)</button>
+              <button type="button" class="gen-tab" data-gen="3040s">30·40대 (직장인)</button>
+              <button type="button" class="gen-tab" data-gen="5060s">50·60대+ (시니어)</button>
+            </div>
+          </div>
+          <div class="gen-content" id="genContent" aria-live="polite">
+            <!-- JS 동적 업데이트 -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-source">출처: 한국콘텐츠진흥원 「2026 콘텐츠 이용행태 조사」 (국가승인통계 제467001호)</p>
+        <p class="footer-sub">성인 수강생(대학생·직장인·시니어) 대상 2026 대한민국 영상 소비 트렌드 인터랙티브 브리핑</p>
+      </div>
+      <div class="footer-actions">
+        <a
+          href="./03_2026_영상소비트렌드_브리핑.pdf"
+          download="03_2026_영상소비트렌드_브리핑.pdf"
+          class="btn btn-coral btn-sm"
+        >
+          브리핑 PDF 다운로드
+        </a>
+        <a href="#video" class="btn btn-outline-light btn-sm">모션그래픽 다시 보기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 나의 OTT 구독료 진단 계산기</title>
+  <style>
+    :root {
+      --butter: #FBE88D;
+      --cream: #FFFDF6;
+      --navy: #263B5E;
+      --coral: #D96B52;
+      --sage: #5B8266;
+      --slate: #52637A;
+      --border: #D9D3C1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      background: linear-gradient(160deg, var(--butter) 0%, #FDF2B8 100%);
+      color: var(--navy);
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 24px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 24px rgba(38, 59, 94, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--butter);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--butter);
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #DCE4F0;
+      margin-top: 6px;
+    }
+
+    .stat-chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: rgba(255, 253, 246, 0.12);
+      border: 1px solid rgba(251, 232, 141, 0.45);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .stat-chip .lbl {
+      font-size: 11px;
+      color: var(--butter);
+      display: block;
+    }
+
+    .stat-chip .val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--cream);
+      border: 2px solid var(--navy);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 20px rgba(38, 59, 94, 0.08);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Platform Checkboxes */
+    .platform-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .platform-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .plat-item:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .plat-item.active {
+      border-color: var(--navy);
+      background: #FFF7D6;
+      box-shadow: 0 4px 10px rgba(38, 59, 94, 0.1);
+    }
+
+    .plat-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plat-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+
+    .plat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .plat-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    /* Custom Input */
+    .custom-box {
+      background: #F4EFE0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .custom-box label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-wrap input {
+      width: 140px;
+      padding: 9px 12px;
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+      text-align: right;
+    }
+
+    .input-wrap span {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Toggle Switches */
+    .toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .toggle-row.on {
+      border-color: var(--sage);
+      background: #F2F7F3;
+    }
+
+    .toggle-info .t-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .toggle-info .t-sub {
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--sage);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Right Panel: Results & Real-time Chart */
+    .hero-result {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .hero-result .h-lbl {
+      font-size: 14px;
+      color: var(--butter);
+      font-weight: 700;
+    }
+
+    .hero-result .h-amount {
+      font-size: 40px;
+      font-weight: 800;
+      color: #fff;
+      margin: 6px 0;
+      letter-spacing: -1px;
+    }
+
+    .hero-result .h-raw {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .diagnosis-banner {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .diagnosis-banner.good {
+      background: var(--sage);
+    }
+
+    /* Bar Chart */
+    .chart-box {
+      margin-bottom: 20px;
+    }
+
+    .chart-row {
+      margin-bottom: 14px;
+    }
+
+    .chart-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 24px;
+      background: #E8E3D5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 6px;
+    }
+
+    .bar-user { background: var(--coral); }
+    .bar-avg { background: var(--navy); }
+    .bar-fair { background: var(--sage); }
+
+    /* Annual Savings Card */
+    .savings-card {
+      background: #EEF4EF;
+      border: 2px solid var(--sage);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .savings-card .s-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .savings-card .s-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .savings-card .s-desc {
+      font-size: 13px;
+      color: var(--slate);
+      margin-top: 6px;
+    }
+
+    .reset-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      background: var(--butter);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: #F5DC6B;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="header-top-row">
+          <a href="./index.html" class="back-btn">← 트렌드 브리핑으로 돌아가기</a>
+        </div>
+        <h1>2026 나의 OTT 구독료 진단 계산기</h1>
+        <p>한국콘텐츠진흥원 「2026 콘텐츠 이용행태 조사」 통계 기반 인터랙티브 진단</p>
+      </div>
+      <div class="stat-chips">
+        <div class="stat-chip">
+          <span class="lbl">국민 월평균 지출</span>
+          <span class="val">10,452원</span>
+        </div>
+        <div class="stat-chip">
+          <span class="lbl">1개 적정 구독료</span>
+          <span class="val">7,442원</span>
+        </div>
+        <div class="stat-chip">
+          <span class="lbl">최대 지불의사</span>
+          <span class="val">13,719원</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Inputs & Toggles -->
+      <section class="card">
+        <div class="card-title">
+          <span class="step-dot">1</span>
+          이용 중인 OTT 플랫폼 선택 및 금액 입력
+        </div>
+
+        <div class="platform-list" id="platformList">
+          <label class="plat-item active">
+            <span class="plat-left">
+              <input type="checkbox" value="14900" data-name="유튜브 프리미엄" checked />
+              <span class="plat-name">유튜브 프리미엄</span>
+            </span>
+            <span class="plat-price">14,900원</span>
+          </label>
+
+          <label class="plat-item active">
+            <span class="plat-left">
+              <input type="checkbox" value="13500" data-name="넷플릭스" checked />
+              <span class="plat-name">넷플릭스</span>
+            </span>
+            <span class="plat-price">13,500원</span>
+          </label>
+
+          <label class="plat-item">
+            <span class="plat-left">
+              <input type="checkbox" value="9500" data-name="티빙" />
+              <span class="plat-name">티빙</span>
+            </span>
+            <span class="plat-price">9,500원</span>
+          </label>
+
+          <label class="plat-item">
+            <span class="plat-left">
+              <input type="checkbox" value="7890" data-name="쿠팡플레이" />
+              <span class="plat-name">쿠팡플레이</span>
+            </span>
+            <span class="plat-price">7,890원</span>
+          </label>
+
+          <label class="plat-item">
+            <span class="plat-left">
+              <input type="checkbox" value="9900" data-name="디즈니+" />
+              <span class="plat-name">디즈니+</span>
+            </span>
+            <span class="plat-price">9,900원</span>
+          </label>
+        </div>
+
+        <div class="custom-box">
+          <label for="customInput">기타 OTT 월 구독료 직접 입력</label>
+          <div class="input-wrap">
+            <input type="number" id="customInput" min="0" step="100" value="0" placeholder="0" />
+            <span>원</span>
+          </div>
+        </div>
+
+        <div class="card-title" style="margin-top: 6px;">
+          <span class="step-dot" style="background: var(--sage);">2</span>
+          할인·공유 옵션 적용
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-row" id="shareRow">
+            <div class="toggle-info">
+              <div class="t-title">계정 공유 중 (국민 60.2% 이용)</div>
+              <div class="t-sub">활성화 시 구독 부담금 50% 분담 할인 적용</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="shareToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row" id="adRow">
+            <div class="toggle-info">
+              <div class="t-title">광고 요금제 이용 중 (국민 35.9% 이용)</div>
+              <div class="t-sub">활성화 시 광고형 요금제 35% 절감 효과 적용</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="adToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button class="reset-btn" id="resetBtn" type="button">선택 초기화</button>
+      </section>
+
+      <!-- Right: Live Diagnosis & Chart -->
+      <section class="card">
+        <div class="card-title">
+          <span class="step-dot" style="background: var(--navy);">3</span>
+          실시간 구독료 비교 및 맞춤 진단
+        </div>
+
+        <div class="hero-result">
+          <div class="h-lbl">나의 월 실제 부담액</div>
+          <div class="h-amount" id="finalAmount">28,400원</div>
+          <div class="h-raw" id="rawAmount">할인 전 정가 합계: 28,400원 (선택 2개)</div>
+          <div class="diagnosis-banner" id="diagBanner">
+            국민 평균보다 17,948원 더 지출 중입니다
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span style="color: var(--coral);">나의 월 실제 부담액</span>
+              <span id="barUserTxt" style="color: var(--coral);">28,400원</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-user" id="barUser" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span style="color: var(--navy);">국민 월평균 실제 지출 (2026)</span>
+              <span style="color: var(--navy);">10,452원</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-avg" id="barAvg" style="width: 37%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span style="color: var(--sage);">1개당 적정 구독료 (2026)</span>
+              <span style="color: var(--sage);">7,442원</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-fair" id="barFair" style="width: 26%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="savings-card">
+          <div class="s-title" id="savingsTitle">계정 공유·광고 요금제 활용 시 연간 절약 가능 금액</div>
+          <div class="s-val" id="savingsAmount">연 230,040원 절약 가능!</div>
+          <div class="s-desc" id="savingsDesc">
+            계정 공유(50%)와 광고 요금제(35%)를 함께 적용하면 월 19,170원을 아낄 수 있습니다.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      출처: 한국콘텐츠진흥원 「2026 콘텐츠 이용행태 조사」 (전국 10세 이상 6,540명 / 국가승인통계 제467001호)
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const AVG_SPEND = 10452;
+      const FAIR_PRICE = 7442;
+
+      const checkboxes = Array.from(document.querySelectorAll('#platformList input[type="checkbox"]'));
+      const customInput = document.getElementById('customInput');
+      const shareToggle = document.getElementById('shareToggle');
+      const adToggle = document.getElementById('adToggle');
+      const shareRow = document.getElementById('shareRow');
+      const adRow = document.getElementById('adRow');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const finalAmountEl = document.getElementById('finalAmount');
+      const rawAmountEl = document.getElementById('rawAmount');
+      const diagBannerEl = document.getElementById('diagBanner');
+      const barUserEl = document.getElementById('barUser');
+      const barAvgEl = document.getElementById('barAvg');
+      const barFairEl = document.getElementById('barFair');
+      const barUserTxtEl = document.getElementById('barUserTxt');
+
+      const savingsTitleEl = document.getElementById('savingsTitle');
+      const savingsAmountEl = document.getElementById('savingsAmount');
+      const savingsDescEl = document.getElementById('savingsDesc');
+
+      function fmt(num) {
+        return Math.round(num).toLocaleString('ko-KR') + '원';
+      }
+
+      function update() {
+        let baseSum = 0;
+        let count = 0;
+
+        checkboxes.forEach((cb) => {
+          const card = cb.closest('.plat-item');
+          if (cb.checked) {
+            card.classList.add('active');
+            baseSum += Number(cb.value);
+            count += 1;
+          } else {
+            card.classList.remove('active');
+          }
+        });
+
+        const customVal = Math.max(0, Number(customInput.value) || 0);
+        if (customVal > 0) {
+          baseSum += customVal;
+          count += 1;
+        }
+
+        const isShare = shareToggle.checked;
+        const isAd = adToggle.checked;
+        shareRow.classList.toggle('on', isShare);
+        adRow.classList.toggle('on', isAd);
+
+        let factor = 1.0;
+        if (isShare) factor *= 0.50;
+        if (isAd) factor *= 0.65;
+
+        const actualSpend = Math.round(baseSum * factor);
+
+        // Update numbers
+        finalAmountEl.textContent = fmt(actualSpend);
+        rawAmountEl.textContent = `할인 전 정가 합계: ${fmt(baseSum)} (선택 ${count}개)`;
+
+        // Diagnosis banner vs 10,452원
+        const diff = actualSpend - AVG_SPEND;
+        if (diff > 0) {
+          diagBannerEl.textContent = `국민 평균보다 ${fmt(diff)} 더 지출 중입니다`;
+          diagBannerEl.classList.remove('good');
+        } else if (diff < 0) {
+          diagBannerEl.textContent = `국민 평균보다 ${fmt(Math.abs(diff))} 적게 지출 중입니다`;
+          diagBannerEl.classList.add('good');
+        } else {
+          diagBannerEl.textContent = `국민 평균(10,452원)과 동일하게 지출 중입니다`;
+          diagBannerEl.classList.add('good');
+        }
+
+        // Update real-time horizontal bars
+        const maxRef = Math.max(actualSpend, AVG_SPEND, FAIR_PRICE, 15000);
+        barUserEl.style.width = `${Math.max(2, (actualSpend / maxRef) * 100)}%`;
+        barAvgEl.style.width = `${(AVG_SPEND / maxRef) * 100}%`;
+        barFairEl.style.width = `${(FAIR_PRICE / maxRef) * 100}%`;
+        barUserTxtEl.textContent = fmt(actualSpend);
+
+        // Annual savings calculation
+        const maxDiscounted = Math.round(baseSum * 0.50 * 0.65);
+        const currentSavedMonthly = Math.max(0, baseSum - actualSpend);
+        const additionalPossibleMonthly = Math.max(0, actualSpend - maxDiscounted);
+
+        if (baseSum === 0) {
+          savingsTitleEl.textContent = '계정 공유·광고 요금제 활용 시 연간 절약 가능 금액';
+          savingsAmountEl.textContent = '연 0원';
+          savingsDescEl.textContent = '이용 중인 OTT 플랫폼을 선택하거나 금액을 입력해 보세요.';
+        } else if (!isShare && !isAd) {
+          savingsTitleEl.textContent = '계정 공유·광고 요금제 활용 시 연간 절약 가능 금액';
+          savingsAmountEl.textContent = `연 ${fmt(additionalPossibleMonthly * 12)} 절약 가능!`;
+          savingsDescEl.textContent = `계정 공유(50%)와 광고 요금제(35%)를 함께 적용하면 월 ${fmt(additionalPossibleMonthly)}을 아낄 수 있습니다.`;
+        } else if (isShare && isAd) {
+          savingsTitleEl.textContent = '현재 옵션으로 연간 절약 중인 금액';
+          savingsAmountEl.textContent = `연 ${fmt(currentSavedMonthly * 12)} 절약 중!`;
+          savingsDescEl.textContent = `정가(${fmt(baseSum)}) 대비 매월 ${fmt(currentSavedMonthly)}을 절감하고 있습니다.`;
+        } else {
+          savingsTitleEl.textContent = '현재 절약 금액 및 추가 절약 가능 금액';
+          savingsAmountEl.textContent = `현재 연 ${fmt(currentSavedMonthly * 12)} 절약 + 추가 ${fmt(additionalPossibleMonthly * 12)} 가능`;
+          savingsDescEl.textContent = `나머지 할인 옵션까지 추가 적용하면 월 ${fmt(additionalPossibleMonthly)}을 더 절감할 수 있습니다.`;
+        }
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', update));
+      customInput.addEventListener('input', update);
+      shareToggle.addEventListener('change', update);
+      adToggle.addEventListener('change', update);
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        customInput.value = 0;
+        shareToggle.checked = false;
+        adToggle.checked = false;
+        update();
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
